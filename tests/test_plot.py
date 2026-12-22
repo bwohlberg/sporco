@@ -128,5 +128,20 @@ class TestSet01(object):
 
 
     def test_15(self):
-        plot.config_notebook_plotting()
-        assert plot.plot.__name__ == 'plot_wrap'
+        import matplotlib.figure
+        original = {
+            'plot': plot.plot,
+            'surf': plot.surf,
+            'contour': plot.contour,
+            'imview': plot.imview,
+            'show': matplotlib.figure.Figure.show
+        }
+        try:
+            plot.config_notebook_plotting()
+            assert plot.plot.__name__ == 'plot_wrap'
+        finally:
+            plot.plot = original['plot']
+            plot.surf = original['surf']
+            plot.contour = original['contour']
+            plot.imview = original['imview']
+            matplotlib.figure.Figure.show = original['show']
