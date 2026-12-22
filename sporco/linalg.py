@@ -22,7 +22,7 @@ except ImportError:
 else:
     have_numexpr = True
 
-from sporco.array import zdivide, subsample_array
+from sporco.array import zdivide, subsample_array, promote16
 
 
 __author__ = """Brendt Wohlberg <brendt@ieee.org>"""
@@ -604,6 +604,8 @@ def lu_factor(A, rho, check_finite=True):
       by :func:`scipy.linalg.lu_factor`
     """
 
+    # scipy.linalg.lu_factor does not support np.float16 arrays
+    A = promote16(A)
     N, M = A.shape
     # If N < M it is cheaper to factorise A*A^T + rho*I and then use the
     # matrix inversion lemma to compute the inverse of A^T*A + rho*I
@@ -647,13 +649,16 @@ def lu_solve_ATAI(A, rho, b, lu, piv, check_finite=True):
       Solution to the linear system
     """
 
+    # scipy.linalg.lu_solve does not support np.float16 arrays
+    dtype = b.dtype
+    b = promote16(b)
     N, M = A.shape
     if N >= M:
         x = linalg.lu_solve((lu, piv), b, check_finite=check_finite)
     else:
         x = (b - A.T.dot(linalg.lu_solve((lu, piv), A.dot(b), 1,
                                          check_finite=check_finite))) / rho
-    return x
+    return x.astype(dtype)
 
 
 
@@ -685,13 +690,16 @@ def lu_solve_AATI(A, rho, b, lu, piv, check_finite=True):
       Solution to the linear system
     """
 
+    # scipy.linalg.lu_solve does not support np.float16 arrays
+    dtype = b.dtype
+    b = promote16(b)
     N, M = A.shape
     if N >= M:
         x = (b - linalg.lu_solve((lu, piv), b.dot(A).T,
                                  check_finite=check_finite).T.dot(A.T)) / rho
     else:
         x = linalg.lu_solve((lu, piv), b.T, check_finite=check_finite).T
-    return x
+    return x.astype(dtype)
 
 
 
@@ -721,6 +729,8 @@ def cho_factor(A, rho, lower=False, check_finite=True):
       Flag indicating whether the factor is lower or upper triangular
     """
 
+    # scipy.linalg.cho_factor does not support np.float16 arrays
+    A = promote16(A)
     N, M = A.shape
     # If N < M it is cheaper to factorise A*A^T + rho*I and then use the
     # matrix inversion lemma to compute the inverse of A^T*A + rho*I
@@ -764,13 +774,16 @@ def cho_solve_ATAI(A, rho, b, c, lwr=False, check_finite=True):
       Solution to the linear system
     """
 
+    # scipy.linalg.cho_solve does not support np.float16 arrays
+    dtype = b.dtype
+    b = promote16(b)
     N, M = A.shape
     if N >= M:
         x = linalg.cho_solve((c, lwr), b, check_finite=check_finite)
     else:
         x = (b - A.T.dot(linalg.cho_solve((c, lwr), A.dot(b),
                                           check_finite=check_finite))) / rho
-    return x
+    return x.astype(dtype)
 
 
 
@@ -802,13 +815,16 @@ def cho_solve_AATI(A, rho, b, c, lwr=False, check_finite=True):
       Solution to the linear system
     """
 
+    # scipy.linalg.cho_solve does not support np.float16 arrays
+    dtype = b.dtype
+    b = promote16(b)
     N, M = A.shape
     if N >= M:
         x = (b - linalg.cho_solve((c, lwr), b.dot(A).T,
             check_finite=check_finite).T.dot(A.T)) / rho
     else:
         x = linalg.cho_solve((c, lwr), b.T, check_finite=check_finite).T
-    return x
+    return x.astype(dtype)
 
 
 
