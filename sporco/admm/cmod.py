@@ -215,7 +215,6 @@ class CnstrMOD(admm.ADMMEqual):
         self.SZT = self.S.dot(Z.T)
         # Factorise dictionary for efficient solves
         self.lu, self.piv = sl.lu_factor(Z, self.rho)
-        self.lu = np.asarray(self.lu, dtype=self.dtype)
 
 
 
@@ -279,7 +278,6 @@ class CnstrMOD(admm.ADMMEqual):
         """Re-factorise matrix when rho changes"""
 
         self.lu, self.piv = sl.lu_factor(self.Z, self.rho)
-        self.lu = np.asarray(self.lu, dtype=self.dtype)
 
 
 

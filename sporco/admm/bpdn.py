@@ -178,7 +178,6 @@ class GenericBPDN(admm.ADMMEqual):
         self.DTS = self.D.T.dot(self.S)
         # Factorise dictionary for efficient solves
         self.lu, self.piv = sl.cho_factor(self.D, self.rho)
-        self.lu = np.asarray(self.lu, dtype=self.dtype)
 
 
 
@@ -262,7 +261,6 @@ class GenericBPDN(admm.ADMMEqual):
         """Re-factorise matrix when rho changes."""
 
         self.lu, self.piv = sl.cho_factor(self.D, self.rho)
-        self.lu = np.asarray(self.lu, dtype=self.dtype)
 
 
 
@@ -703,7 +701,6 @@ class ElasticNet(BPDN):
         self.DTS = self.D.T.dot(self.S)
         # Factorise dictionary for efficient solves
         self.lu, self.piv = sl.cho_factor(self.D, self.mu + self.rho)
-        self.lu = np.asarray(self.lu, dtype=self.dtype)
 
 
 
@@ -741,7 +738,6 @@ class ElasticNet(BPDN):
         """Re-factorise matrix when rho changes."""
 
         self.lu, self.piv = sl.cho_factor(self.D, self.mu + self.rho)
-        self.lu = np.asarray(self.lu, dtype=self.dtype)
 
 
 
@@ -1094,7 +1090,6 @@ class MinL1InL2Ball(admm.ADMMTwoBlockCnstrnt):
         self.D = np.asarray(D, dtype=self.dtype)
         # Factorise dictionary for efficient solves
         self.lu, self.piv = sl.cho_factor(self.D, 1.0)
-        self.lu = np.asarray(self.lu, dtype=self.dtype)
 
 
 

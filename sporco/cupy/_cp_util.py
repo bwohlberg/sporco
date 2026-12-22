@@ -54,11 +54,12 @@ def cupy_wrapper(func):
                 kwargs[k] = cp.asarray(v)
         rtn = func(*args, **kwargs)
         if isinstance(rtn, (list, tuple)):
-            for n, a in enumerate(rtn):
-                if isinstance(a, cp.core.core.ndarray):
-                    rtn[n] = cp.asnumpy(a)
+            rtntype = type(rtn)
+            rtn = [cp.asnumpy(a) if isinstance(a, cp.ndarray) else a
+                   for a in rtn]
+            rtn = rtntype(rtn)
         else:
-            if isinstance(rtn, cp.core.core.ndarray):
+            if isinstance(rtn, cp.ndarray):
                 rtn = cp.asnumpy(rtn)
         return rtn
     return wrapped
