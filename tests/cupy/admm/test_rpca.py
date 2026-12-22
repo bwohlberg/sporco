@@ -1,5 +1,3 @@
-from builtins import object
-
 import pytest
 import numpy as np
 try:
@@ -15,7 +13,7 @@ from sporco.cupy.admm import rpca
 import sporco.cupy.metric as sm
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         cp.random.seed(12345)

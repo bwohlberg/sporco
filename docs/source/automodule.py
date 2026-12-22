@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 
 """Construct source for module docs similarly to sphinx.ext.autosummary."""
 

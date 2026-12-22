@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2019-2025 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -6,9 +5,6 @@
 # with the package.
 
 """Interpolation and regression functions."""
-
-from __future__ import absolute_import, division
-from builtins import range
 
 import warnings
 import numpy as np

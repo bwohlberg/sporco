@@ -1,8 +1,5 @@
 """SPORCO package configuration."""
 
-from builtins import next
-from builtins import filter
-
 import os
 from glob import glob
 from setuptools import setup
@@ -45,7 +42,7 @@ on the Alternating Direction Method of Multipliers (ADMM) or on
 the Fast Iterative Shrinkage-Thresholding Algorithm (PGM).
 """
 
-install_requires = ['future', 'numpy', 'scipy', 'imageio', 'filetype', 'matplotlib']
+install_requires = ['numpy', 'scipy', 'imageio', 'filetype', 'matplotlib']
 on_rtd = os.environ.get('READTHEDOCS') == 'True'
 if on_rtd:
     print("Building on ReadTheDocs")

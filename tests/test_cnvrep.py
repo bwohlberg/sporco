@@ -1,11 +1,8 @@
-from __future__ import division
-from builtins import object
-
 import numpy as np
 from sporco import cnvrep
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)

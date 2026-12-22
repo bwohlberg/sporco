@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2016-2020 by Cristina Garcia-Cardona <cgarciac@lanl.gov>
 #                            Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
@@ -8,8 +7,6 @@
 
 """Momentum coefficient options for PGM algorithms"""
 
-from __future__ import division, print_function
-
 import numpy as np
 
 
@@ -17,7 +14,7 @@ __author__ = """Cristina Garcia-Cardona <cgarciac@lanl.gov>"""
 
 
 
-class MomentumBase(object):
+class MomentumBase:
     """Base class for computing momentum coefficient for
     accelerated proximal gradient method.
 

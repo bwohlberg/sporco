@@ -1,5 +1,3 @@
-from builtins import object
-
 import pytest
 
 from sporco import cdict
@@ -19,7 +17,7 @@ class Options(cdict.ConstrainedDict):
 
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         cdict.ConstrainedDict.defaults = \

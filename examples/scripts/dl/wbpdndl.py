@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
 # with the package.
@@ -11,9 +10,6 @@ Dictionary Learning
 This example demonstrates the use of class :class:`.wbpdndl.WeightedBPDNDictLearn` for learning a dictionary (standard, not convolutional) from a set of training images. The primary purpose of this example is to demonstrate the use of a dictionary learning class based on PGM solvers for the sparse coding and dictionary update stages; the support for a weighted data fidelity term that is included in :class:`.wbpdndl.WeightedBPDNDictLearn` is not used.
 """
 
-
-from __future__ import division, print_function
-from builtins import input
 
 import numpy as np
 

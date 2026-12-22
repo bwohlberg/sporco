@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import functools
 
 import numpy as np
@@ -56,7 +53,7 @@ def proj_test(v, nrm, prj, gamma):
 
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)

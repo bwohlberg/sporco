@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015-2019 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -6,8 +5,6 @@
 # with the package.
 
 r"""Compute the :math:`\ell_{2,1}` mixed norm and its proximal operator"""
-
-from __future__ import division
 
 import numpy as np
 

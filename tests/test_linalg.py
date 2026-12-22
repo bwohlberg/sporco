@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import numpy as np
 import pytest
 import platform
@@ -18,7 +15,7 @@ def kronsum(S, B, C):
     return A
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)

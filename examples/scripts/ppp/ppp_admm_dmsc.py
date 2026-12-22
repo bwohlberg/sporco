@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
 # with the package.
@@ -11,9 +10,6 @@ Plug-and-Play ADMM Demosaicing
 This example demonstrates the use of class :class:`.admm.ppp.PPP` for solving a raw image demosaicing problem via the ADMM Plug and Play Priors (PPP) algorithm :cite:`venkatakrishnan-2013-plugandplay2` :cite:`sreehari-2016-plug`.
 """
 
-
-from __future__ import print_function
-from builtins import input, range
 
 import numpy as np
 from scipy.sparse.linalg import LinearOperator, cg

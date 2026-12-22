@@ -1,9 +1,6 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 
 """Build notebooks from example scripts."""
-
-from __future__ import print_function
 
 import os
 import os.path

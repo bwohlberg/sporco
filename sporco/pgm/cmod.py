@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2025 by Brendt Wohlberg <brendt@ieee.org>
 #                       Cristina Garcia-Cardona <cgarciac@lanl.gov>
 # All rights reserved. BSD 3-clause License.
@@ -7,8 +6,6 @@
 # with the package.
 
 """PGM algorithm for the CMOD problem"""
-
-from __future__ import division, absolute_import, print_function
 
 import copy
 import numpy as np

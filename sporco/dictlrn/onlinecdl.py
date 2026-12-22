@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2018-2019 by Cristina Garcia-Cardona <cgarciac@lanl.gov>
 #                            Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
@@ -8,15 +7,13 @@
 
 """Online dictionary learning based on CBPDN sparse coding"""
 
-from __future__ import print_function, absolute_import
-
 import copy
 import numpy as np
 
 from sporco import common
 from sporco.admm import cbpdn
 from sporco import cuda
-from sporco.util import u, Timer
+from sporco.util import Timer
 from sporco.linalg import inner
 from sporco.cnvrep import (DictionarySize, stdformD, Pcn, getPcn,
                            CDU_ConvRepIndexing, zpad, mskWshape)
@@ -362,7 +359,7 @@ class OnlineConvBPDNDictLearn(common.IterativeSolver):
     def hdrtxt(cls):
         """Construct tuple of status display column title."""
 
-        return ('Itn', 'X r', 'X s', u('X ρ'), 'D cnstr', 'D dlt', u('D η'))
+        return ('Itn', 'X r', 'X s', 'X ρ', 'D cnstr', 'D dlt', 'D η')
 
 
 
@@ -373,8 +370,8 @@ class OnlineConvBPDNDictLearn(common.IterativeSolver):
         """
 
         hdrmap = {'Itn': 'Iter', 'X r': 'PrimalRsdl', 'X s': 'DualRsdl',
-                  u('X ρ'): 'Rho', 'D cnstr': 'Cnstr', 'D dlt': 'DeltaD',
-                  u('D η'): 'Eta'}
+                  'X ρ': 'Rho', 'D cnstr': 'Cnstr', 'D dlt': 'DeltaD',
+                  'D η': 'Eta'}
         return hdrmap
 
 

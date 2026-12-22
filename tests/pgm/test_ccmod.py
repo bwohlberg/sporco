@@ -1,5 +1,3 @@
-from builtins import object
-
 import numpy as np
 
 from sporco.pgm import ccmod
@@ -12,7 +10,7 @@ from sporco.pgm.stepsize import StepSizePolicyBB, StepSizePolicyCauchy
 from sporco.pgm.backtrack import BacktrackStandard, BacktrackRobust
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)

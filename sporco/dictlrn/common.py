@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2018-2020 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -7,9 +6,6 @@
 
 """Common infrastructure for some of the dictionary learning modules"""
 
-from __future__ import print_function, absolute_import
-
-from sporco.util import u
 
 
 __author__ = """Brendt Wohlberg <brendt@ieee.org>"""
@@ -89,16 +85,16 @@ def hdrtxt(xmethod, dmethod, opt):
     """Return ``hdrtxt`` argument for ``.IterStatsConfig`` initialiser.
     """
 
-    txt = ['Itn', 'Fnc', 'DFid', u('ℓ1'), 'Cnstr']
+    txt = ['Itn', 'Fnc', 'DFid', 'ℓ1', 'Cnstr']
     if xmethod == 'admm':
-        txt.extend(['r_X', 's_X', u('ρ_X')])
+        txt.extend(['r_X', 's_X', 'ρ_X'])
     else:
         if opt['CBPDN', 'Backtrack'] is not None:
             txt.extend(['F_X', 'Q_X', 'It_X', 'L_X'])
         else:
             txt.append('L_X')
     if dmethod != 'pgm':
-        txt.extend(['r_D', 's_D', u('ρ_D')])
+        txt.extend(['r_D', 's_D', 'ρ_D'])
     else:
         if opt['CCMOD', 'Backtrack'] is not None:
             txt.extend(['F_D', 'Q_D', 'It_D', 'L_D'])
@@ -113,9 +109,9 @@ def hdrmap(xmethod, dmethod, opt):
     """
 
     hdr = {'Itn': 'Iter', 'Fnc': 'ObjFun', 'DFid': 'DFid',
-           u('ℓ1'): 'RegL1', 'Cnstr': 'Cnstr'}
+           'ℓ1': 'RegL1', 'Cnstr': 'Cnstr'}
     if xmethod == 'admm':
-        hdr.update({'r_X': 'XPrRsdl', 's_X': 'XDlRsdl', u('ρ_X'): 'XRho'})
+        hdr.update({'r_X': 'XPrRsdl', 's_X': 'XDlRsdl', 'ρ_X': 'XRho'})
     else:
         if opt['CBPDN', 'Backtrack'] is not None:
             hdr.update({'F_X': 'X_F_Btrack', 'Q_X': 'X_Q_Btrack',
@@ -123,7 +119,7 @@ def hdrmap(xmethod, dmethod, opt):
         else:
             hdr.update({'L_X': 'X_L'})
     if dmethod != 'pgm':
-        hdr.update({'r_D': 'DPrRsdl', 's_D': 'DDlRsdl', u('ρ_D'): 'DRho'})
+        hdr.update({'r_D': 'DPrRsdl', 's_D': 'DDlRsdl', 'ρ_D': 'DRho'})
     else:
         if opt['CCMOD', 'Backtrack'] is not None:
             hdr.update({'F_D': 'D_F_Btrack', 'Q_D': 'D_Q_Btrack',

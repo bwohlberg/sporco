@@ -71,8 +71,8 @@ consult this summary when updating from a previous version.
 Requirements
 ------------
 
-The primary requirements are Python itself, and modules `future
-<http://python-future.org>`__, `numpy <http://www.numpy.org>`__,
+The primary requirements are Python itself, and modules
+`numpy <http://www.numpy.org>`__,
 `scipy <https://www.scipy.org>`__, `imageio <https://imageio.github.io/>`__,
 `pyfftw <https://hgomersall.github.io/pyFFTW>`__, and
 `matplotlib <http://matplotlib.org>`__. Installation of these requirements
@@ -87,7 +87,7 @@ is system dependent:
       ::
 
 	sudo apt-get -y install python3-numpy python3-scipy python3-numexpr python3-matplotlib \
-				python3-imageio python3-pip python3-future libfftw3-dev python3-pytest
+				python3-imageio python3-pip libfftw3-dev python3-pytest
 	sudo -H pip3 install pyfftw pytest-runner
 
       The following optional dependencies are required only for the
@@ -130,7 +130,7 @@ is system dependent:
       ::
 
 	pip3 install numpy scipy imageio matplotlib pyfftw
-	pip3 install six future python-dateutil pyparsing cycler
+	pip3 install six python-dateutil pyparsing cycler
 	pip3 install pytz pytest pytest-runner
 
       The following optional dependency is required only for the
@@ -187,7 +187,7 @@ is system dependent:
 	pip install scipy-0.19.1-cp36-cp36m-win_amd64.whl
 	pip install matplotlib-2.0.2-cp36-cp36m-win_amd64.whl
 	pip install pyFFTW-0.10.4-cp36-cp36m-win_amd64.whl
-	pip install future imageio
+	pip install imageio
 
 
       The following optional dependency is required only for the

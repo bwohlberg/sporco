@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015-2020 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -8,8 +7,6 @@
 """Dictionary learning based on CBPDN sparse coding with a spatial mask in
 the data fidelity term
 """
-
-from __future__ import print_function, absolute_import
 
 import copy
 import numpy as np

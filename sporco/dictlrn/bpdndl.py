@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015-2020 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -7,12 +6,9 @@
 
 """Dictionary learning based on BPDN sparse coding"""
 
-from __future__ import print_function, absolute_import
-
 import copy
 import numpy as np
 
-from sporco.util import u
 from sporco.admm import bpdn
 from sporco.admm import cmod
 from sporco.dictlrn import dictlrn
@@ -179,12 +175,12 @@ class BPDNDictLearn(dictlrn.DictLearn):
             isdmap={'Cnstr':  'Cnstr', 'DPrRsdl': 'PrimalRsdl',
                     'DDlRsdl': 'DualRsdl', 'DRho': 'Rho'},
             evlmap=evlmap,
-            hdrtxt=['Itn', 'Fnc', 'DFid', u('ℓ1'), 'Cnstr', 'r_X', 's_X',
-                    u('ρ_X'), 'r_D', 's_D', u('ρ_D')],
+            hdrtxt=['Itn', 'Fnc', 'DFid', 'ℓ1', 'Cnstr', 'r_X', 's_X',
+                    'ρ_X', 'r_D', 's_D', 'ρ_D'],
             hdrmap={'Itn': 'Iter', 'Fnc': 'ObjFun', 'DFid': 'DFid',
-                    u('ℓ1'): 'RegL1', 'Cnstr': 'Cnstr', 'r_X': 'XPrRsdl',
-                    's_X': 'XDlRsdl', u('ρ_X'): 'XRho', 'r_D': 'DPrRsdl',
-                    's_D': 'DDlRsdl', u('ρ_D'): 'DRho'}
+                    'ℓ1': 'RegL1', 'Cnstr': 'Cnstr', 'r_X': 'XPrRsdl',
+                    's_X': 'XDlRsdl', 'ρ_X': 'XRho', 'r_D': 'DPrRsdl',
+                    's_D': 'DDlRsdl', 'ρ_D': 'DRho'}
             )
 
         # Call parent constructor

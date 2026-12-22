@@ -1,5 +1,3 @@
-from builtins import object
-
 import numpy as np
 
 import sporco.cnvrep as cr
@@ -9,7 +7,7 @@ from sporco.fft import fftconv
 
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)

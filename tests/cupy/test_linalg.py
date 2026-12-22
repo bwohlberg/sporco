@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import pytest
 try:
     import cupy as cp
@@ -18,7 +15,7 @@ from sporco.cupy import signal
 
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         cp.random.seed(12345)

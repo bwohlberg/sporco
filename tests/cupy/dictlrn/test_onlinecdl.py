@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import pytest
 try:
     import cupy as cp
@@ -16,7 +13,7 @@ from sporco.cupy.dictlrn import onlinecdl
 
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         N = 16
@@ -69,7 +66,7 @@ class TestSet01(object):
 
 
 
-class TestSet02(object):
+class TestSet02:
 
     def setup_method(self, method):
         N = 16

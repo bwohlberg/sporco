@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2016-2020 by Cristina Garcia-Cardona <cgarciac@lanl.gov>
 #                            Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
@@ -7,9 +6,6 @@
 # with the package.
 
 """Base classes for PGM algorithms."""
-
-from __future__ import division, print_function
-from builtins import range
 
 import copy
 import numpy as np

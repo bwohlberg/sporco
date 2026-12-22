@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
 # with the package.
@@ -15,9 +14,6 @@ This example demonstrates the use of class :class:`.admm.bpdn.MinL1InL2Ball` to 
 where $D$ is the dictionary, $\mathbf{x}$ is the sparse representation, and $\mathbf{s}$ is the signal to be represented. In this example this problem is used to estimate the reference sparse representation that generated a signal from a noisy version of the signal.
 """
 
-
-from __future__ import print_function
-from builtins import input
 
 import numpy as np
 

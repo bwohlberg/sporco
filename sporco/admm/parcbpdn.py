@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2018-2025 by Erik Skau <ewskau@gmail.com>
 #                            Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
@@ -7,9 +6,6 @@
 # with the package.
 
 """Parallel ADMM algorithm for Convolutional BPDN"""
-
-from __future__ import division, absolute_import, print_function
-from builtins import range
 
 import platform
 if platform.system() == 'Windows' or platform.system() == 'Darwin':
@@ -21,7 +17,6 @@ import numpy as np
 
 import sporco.linalg as sl
 import sporco.prox as sp
-from sporco.util import u
 from sporco.admm.cbpdn import GenericConvBPDN
 import sporco.fft
 from sporco.fft import rfftn, irfftn
@@ -501,8 +496,8 @@ class ParConvBPDN(GenericConvBPDN):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regl1'))
-    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', u('Regl1'): 'RegL1'}
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regl1')
+    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', 'Regl1': 'RegL1'}
 
 
     def __init__(self, D, S, lmbda=None, W=None, opt=None, nproc=None,

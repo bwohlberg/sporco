@@ -1,7 +1,3 @@
-from __future__ import division
-from builtins import range
-from builtins import object
-
 import pickle
 import numpy as np
 
@@ -17,7 +13,7 @@ def CallbackTest(obj):
     return bool(obj.k > 5)
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)

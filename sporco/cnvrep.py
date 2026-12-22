@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015-2020 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -9,9 +8,6 @@
 representations.
 """
 
-from __future__ import division, absolute_import, print_function
-from builtins import range
-
 import pprint
 import functools
 import numpy as np
@@ -21,7 +17,7 @@ __author__ = """Brendt Wohlberg <brendt@ieee.org>"""
 
 
 
-class CSC_ConvRepIndexing(object):
+class CSC_ConvRepIndexing:
     """Array dimensions and indexing for CSC problems.
 
     Manage the inference of problem dimensions and the roles of
@@ -208,7 +204,7 @@ class CSC_ConvRepIndexing(object):
 
 
 
-class DictionarySize(object):
+class DictionarySize:
     """Compute dictionary size parameters.
 
     Compute dictionary size parameters from a dictionary size
@@ -274,7 +270,7 @@ class DictionarySize(object):
 
 
 
-class CDU_ConvRepIndexing(object):
+class CDU_ConvRepIndexing:
     """Array dimensions and indexing for CDU problems.
 
     Manage the inference of problem dimensions and the roles of

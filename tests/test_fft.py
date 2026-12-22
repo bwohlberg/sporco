@@ -1,12 +1,9 @@
-from __future__ import division
-from builtins import object
-
 import numpy as np
 from scipy.ndimage import convolve
 from sporco import fft
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)

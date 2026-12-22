@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015-2019 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -7,15 +6,12 @@
 
 """Classes for ADMM algorithm for the BPDN problem"""
 
-from __future__ import division, absolute_import
-
 import copy
 import numpy as np
 
 from sporco.admm import admm
 import sporco.linalg as sl
 import sporco.prox as sp
-from sporco.util import u
 
 
 __author__ = """Brendt Wohlberg <brendt@ieee.org>"""
@@ -369,8 +365,8 @@ class BPDN(GenericBPDN):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'))
-    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', u('Regℓ1'): 'RegL1'}
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1')
+    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', 'Regℓ1': 'RegL1'}
 
 
 
@@ -525,9 +521,9 @@ class BPDNJoint(BPDN):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegL21')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), u('Regℓ2,1'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'Regℓ2,1')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ1'): 'RegL1', u('Regℓ2,1'): 'RegL21'}
+                     'Regℓ1': 'RegL1', 'Regℓ2,1': 'RegL21'}
 
 
 
@@ -651,9 +647,9 @@ class ElasticNet(BPDN):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegL2')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), u('Regℓ2'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'Regℓ2')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ1'): 'RegL1', u('Regℓ2'): 'RegL2'}
+                     'Regℓ1': 'RegL1', 'Regℓ2': 'RegL2'}
 
 
 

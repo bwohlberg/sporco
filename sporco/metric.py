@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2016-2025 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -24,8 +23,6 @@ Python code:
 |
 
 """
-
-from __future__ import division
 
 import numpy as np
 from scipy import ndimage

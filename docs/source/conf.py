@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # SPORCO documentation build configuration file, created by
 # sphinx-quickstart on Tue Apr  7 06:02:44 2015.
@@ -14,8 +13,6 @@
 
 import sys
 import os
-from builtins import next
-from builtins import filter
 from ast import parse
 import re, shutil, tempfile
 import glob

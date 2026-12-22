@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 """Interface to the sporco-cuda extension package"""
 
 

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2017-2025 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -6,9 +5,6 @@
 # with the package.
 
 """Parallel consensus convolutional dictionary learning"""
-
-from __future__ import print_function
-from builtins import range
 
 import platform
 if platform.system() == 'Windows' or platform.system() == 'Darwin':
@@ -28,7 +24,6 @@ from sporco.dictlrn import cbpdndlmd
 from sporco.fft import fftn_func, ifftn_func, fl2norm2_func
 from sporco.array import transpose_ntpl_list
 import sporco.cnvrep as cr
-from sporco.util import u
 from sporco import common
 
 
@@ -538,7 +533,7 @@ class ConvBPDNDictLearn_Consensus(cbpdndl.ConvBPDNDictLearn):
 
         # Construct tuple of status display column titles and set status
         # display strings
-        hdrtxt = ['Itn', 'Fnc', 'DFid', u('Regℓ1')]
+        hdrtxt = ['Itn', 'Fnc', 'DFid', 'Regℓ1']
         hdrstr, fmtstr, nsep = common.solve_status_str(
             hdrtxt, fwdth0=type(self).fwiter, fprec=type(self).fpothr)
 
@@ -1104,7 +1099,7 @@ class ConvBPDNMaskDcplDictLearn_Consensus(cbpdndlmd.ConvBPDNMaskDictLearn):
 
         # Construct tuple of status display column titles and set status
         # display strings
-        hdrtxt = ['Itn', 'Fnc', 'DFid', u('Regℓ1')]
+        hdrtxt = ['Itn', 'Fnc', 'DFid', 'Regℓ1']
         hdrstr, fmtstr, nsep = common.solve_status_str(
             hdrtxt, fwdth0=type(self).fwiter, fprec=type(self).fpothr)
 

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2016-2019 by Brendt Wohlberg <brendt@ieee.org>
 #                            Cristina Garcia-Cardona <cgarciac@lanl.gov>
 # All rights reserved. BSD 3-clause License.
@@ -7,8 +6,6 @@
 # with the package.
 
 """PGM algorithms for the CCMOD problem"""
-
-from __future__ import division, absolute_import
 
 import copy
 import numpy as np

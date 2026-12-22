@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
 # with the package.
@@ -11,9 +10,6 @@
 This example demonstrates the use of class :class:`.spline.SplineL1` for removing salt & pepper noise from a greyscale image using ℓ1-spline fitting.
 """
 
-
-from __future__ import print_function
-from builtins import input
 
 import numpy as np
 

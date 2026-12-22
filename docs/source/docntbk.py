@@ -1,10 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 
 """Generate notebooks and documentation from python scripts."""
 
-
-from __future__ import print_function
 
 import os
 import os.path
@@ -68,14 +65,14 @@ def fetch_intersphinx_inventory(uri):
     """
 
     # See https://stackoverflow.com/a/30981554
-    class MockConfig(object):
+    class MockConfig:
         intersphinx_cache_limit = None
         intersphinx_timeout = None
         tls_verify = False
         tls_cacerts = None
         user_agent = None
 
-    class MockApp(object):
+    class MockApp:
         srcdir = Path('')
         config = MockConfig()
 
@@ -597,7 +594,7 @@ def script_and_notebook_to_rst(spth, npth, rpth):
 
 
 
-class IntersphinxInventory(object):
+class IntersphinxInventory:
     """
     Class supporting look up of relevant information from an intersphinx
     inventory dict.
@@ -790,7 +787,7 @@ class IntersphinxInventory(object):
 
 
 
-class CrossReferenceLookup(object):
+class CrossReferenceLookup:
     """
     Class supporting cross reference lookup for citations and all
     document sets recorded by intersphinx.

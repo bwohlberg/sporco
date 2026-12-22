@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015-2025 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -6,10 +5,6 @@
 # with the package.
 
 """Utility functions."""
-
-from __future__ import absolute_import, division, print_function
-from future.utils import PY2
-from builtins import range, object
 
 from timeit import default_timer as timer
 import os
@@ -19,12 +14,8 @@ import io
 import multiprocessing as mp
 import itertools
 import socket
-if PY2:
-    import urllib2 as urlrequest
-    import urllib2 as urlerror
-else:
-    import urllib.request as urlrequest
-    import urllib.error as urlerror
+import urllib.request as urlrequest
+import urllib.error as urlerror
 import numpy as np
 import imageio
 import scipy.ndimage as sn
@@ -34,18 +25,6 @@ from sporco import signal
 
 
 __author__ = """Brendt Wohlberg <brendt@ieee.org>"""
-
-
-
-# Python 2/3 unicode literal compatibility
-if PY2:
-    def u(x):
-        """Python 2/3 compatible definition of utf8 literals"""
-        return x.decode('utf8')
-else:
-    def u(x):
-        """Python 2/3 compatible definition of utf8 literals"""
-        return x
 
 
 
@@ -68,10 +47,7 @@ def idle_cpu_count(mincpu=1):
       Estimate of number of idle CPUs
     """
 
-    if PY2:
-        ncpu = mp.cpu_count()
-    else:
-        ncpu = os.cpu_count()
+    ncpu = os.cpu_count()
     idle = int(ncpu - np.floor(os.getloadavg()[0]))
     return max(mincpu, idle)
 
@@ -387,7 +363,7 @@ def convdicts():
 
 
 
-class ExampleImages(object):
+class ExampleImages:
     """Access a set of example images."""
 
     def __init__(self, scaled=False, dtype=None, zoom=None, gray=False,
@@ -571,7 +547,7 @@ class ExampleImages(object):
 
 
 
-class Timer(object):
+class Timer:
     """Timer class supporting multiple independent labelled timers.
 
     The timer is based on the relative time returned by
@@ -805,7 +781,7 @@ class Timer(object):
 
 
 
-class ContextTimer(object):
+class ContextTimer:
     """A wrapper class for :class:`Timer` that enables its use as a
     context manager.
 

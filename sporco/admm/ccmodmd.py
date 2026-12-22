@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015-2018 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -7,8 +6,6 @@
 
 """ADMM algorithms for the Convolutional Constrained MOD problem with
 Mask Decoupling"""
-
-from __future__ import division, absolute_import
 
 import copy
 import numpy as np

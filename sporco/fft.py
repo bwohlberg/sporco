@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015-2020 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -6,9 +5,6 @@
 # with the package.
 
 """Variants of the Fast Fourier Transform and associated functions."""
-
-from __future__ import division
-from builtins import range
 
 import multiprocessing
 import numpy as np

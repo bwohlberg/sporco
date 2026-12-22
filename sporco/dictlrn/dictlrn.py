@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2015-2019 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -7,18 +6,11 @@
 
 """Dictionary learning based on ADMM sparse coding and dictionary updates"""
 
-from __future__ import absolute_import
-from __future__ import division
-from __future__ import print_function
-from future.utils import with_metaclass
-from builtins import range
-from builtins import object
-
 import collections
 
 from sporco import cdict
 from sporco import common
-from sporco.util import u, Timer
+from sporco.util import Timer
 from sporco.common import _fix_nested_class_lookup
 from sporco.array import transpose_ntpl_list
 
@@ -26,7 +18,7 @@ __author__ = """Brendt Wohlberg <brendt@ieee.org>"""
 
 
 
-class IterStatsConfig(object):
+class IterStatsConfig:
     """Configuration object for general dictionary learning algorithm
     iteration statistics.
     """
@@ -184,7 +176,7 @@ class _DictLearn_Meta(type):
 
 
 
-class DictLearn(with_metaclass(_DictLearn_Meta, object)):
+class DictLearn(metaclass=_DictLearn_Meta):
     """General dictionary learning class that supports alternation
     between user-specified sparse coding and dictionary update steps,
     each of which is based on an ADMM algorithm.
@@ -266,13 +258,13 @@ class DictLearn(with_metaclass(_DictLearn_Meta, object)):
                 isdmap={'ObjFunD': 'DFid', 'DPrRsdl': 'PrimalRsdl',
                         'DDlRsdl': 'DualRsdl', 'DRho': 'Rho'},
                 evlmap={},
-                hdrtxt=['Itn', 'FncX', 'r_X', 's_X', u('ρ_X'),
-                        'FncD', 'r_D', 's_D', u('ρ_D')],
+                hdrtxt=['Itn', 'FncX', 'r_X', 's_X', 'ρ_X',
+                        'FncD', 'r_D', 's_D', 'ρ_D'],
                 hdrmap={'Itn': 'Iter', 'FncX': 'ObjFunX',
                         'r_X': 'XPrRsdl', 's_X': 'XDlRsdl',
-                        u('ρ_X'): 'XRho', 'FncD': 'ObjFunD',
+                        'ρ_X': 'XRho', 'FncD': 'ObjFunD',
                         'r_D': 'DPrRsdl', 's_D': 'DDlRsdl',
-                        u('ρ_D'): 'DRho'}
+                        'ρ_D': 'DRho'}
             )
         self.isc = isc
 

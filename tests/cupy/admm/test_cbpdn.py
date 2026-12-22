@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import pickle
 import pytest
 try:
@@ -19,7 +16,7 @@ from sporco.cupy.fft import fftn, ifftn, fftconv
 from sporco.cupy.linalg import rrs
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         cp.random.seed(12345)

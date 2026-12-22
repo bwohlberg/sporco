@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2018-2025 by Brendt Wohlberg <brendt@ieee.org>
 #                            Cristina Garcia-Cardona <cgarciac@lanl.gov>
 # All rights reserved. BSD 3-clause License.
@@ -8,12 +7,9 @@
 
 """Classes for PGM algorithm for the BPDN problem"""
 
-from __future__ import division, absolute_import, print_function
-
 import copy
 import numpy as np
 
-from sporco.util import u
 from sporco.array import atleast_nd
 from sporco.prox import prox_l1
 from sporco.pgm import pgm
@@ -108,8 +104,8 @@ class BPDN(pgm.PGM):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'))
-    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', u('Regℓ1'): 'RegL1'}
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1')
+    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', 'Regℓ1': 'RegL1'}
 
 
 
