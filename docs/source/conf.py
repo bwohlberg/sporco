@@ -106,8 +106,8 @@ source_encoding = 'utf-8'
 master_doc = 'index'
 
 # General information about the project.
-project = u'SPORCO'
-copyright = u'2015-2025, Brendt Wohlberg'
+project = 'SPORCO'
+copyright = '2015-2025, Brendt Wohlberg'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -117,7 +117,7 @@ copyright = u'2015-2025, Brendt Wohlberg'
 with open(os.path.join('../../sporco', '__init__.py')) as f:
     version = parse(next(filter(
         lambda line: line.startswith('__version__'),
-        f))).body[0].value.s
+        f))).body[0].value.value
 # The full version, including alpha/beta/rc tags.
 release = version
 
@@ -281,8 +281,8 @@ latex_elements = {
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-  ('index', 'SPORCO.tex', u'SPORCO Documentation',
-   u'Brendt Wohlberg', 'manual'),
+  ('index', 'SPORCO.tex', 'SPORCO Documentation',
+   'Brendt Wohlberg', 'manual'),
 ]
 
 # The name of an image file (relative to this directory) to place at the top of
@@ -335,8 +335,8 @@ inheritance_node_attrs = dict(shape='box', fontsize=9, height=0.4,
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    ('index', 'sporco', u'SPORCO Documentation',
-     [u'Brendt Wohlberg'], 1)
+    ('index', 'sporco', 'SPORCO Documentation',
+     ['Brendt Wohlberg'], 1)
 ]
 
 # If true, show URL addresses after external links.
@@ -349,8 +349,8 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-  ('index', 'SPORCO', u'SPORCO Documentation',
-   u'Brendt Wohlberg', 'SPORCO', 'SParse Optimization Research COde (SPORCO)',
+  ('index', 'SPORCO', 'SPORCO Documentation',
+   'Brendt Wohlberg', 'SPORCO', 'SParse Optimization Research COde (SPORCO)',
    'Miscellaneous'),
 ]
 
