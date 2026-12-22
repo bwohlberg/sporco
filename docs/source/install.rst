@@ -1,7 +1,7 @@
 Installation
 ============
 
-SPORCO is supported under Python 3.x. It is currently also expected to function correctly under Python 2.7, but this is not expected to continue indefinitely, and use under Python 2.7 is no longer supported.
+SPORCO requires Python 3.10 or later. Python 2 is not supported.
 
 The simplest way to install the most recent release of SPORCO from
 `PyPI <https://pypi.python.org/pypi/sporco/>`_ is
@@ -88,7 +88,7 @@ is system dependent:
 
 	sudo apt-get -y install python3-numpy python3-scipy python3-numexpr python3-matplotlib \
 				python3-imageio python3-pip libfftw3-dev python3-pytest
-	sudo -H pip3 install pyfftw pytest-runner
+	sudo -H pip3 install pyfftw
 
       The following optional dependencies are required only for the
       :ref:`PPP <invprob_ppp>` usage examples, for which Python 3 is
@@ -131,7 +131,7 @@ is system dependent:
 
 	pip3 install numpy scipy imageio matplotlib pyfftw
 	pip3 install six python-dateutil pyparsing cycler
-	pip3 install pytz pytest pytest-runner
+	pip3 install pytz pytest
 
       The following optional dependency is required only for the
       :ref:`PPP <invprob_ppp>` usage examples, for which Python 3 is required
