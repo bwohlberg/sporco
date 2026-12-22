@@ -1,4 +1,4 @@
-# Copyright (C) 2018-2019 by Cristina Garcia-Cardona <cgarciac@lanl.gov>
+# Copyright (C) 2018-2026 by Cristina Garcia-Cardona <cgarciac@lanl.gov>
 #                            Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright

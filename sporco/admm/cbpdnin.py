@@ -1,4 +1,4 @@
-# Copyright (C) 2020 by Frank Cwitkowitz <fcwitkow@ur.rochester.edu>
+# Copyright (C) 2020-2026 by Frank Cwitkowitz <fcwitkow@ur.rochester.edu>
 #                       Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
