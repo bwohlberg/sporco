@@ -41,7 +41,7 @@ jobs:
           pytest --cov=sporco --cov-report xml
       - name: Upload coverage to codecov
         if: matrix.os == 'ubuntu-latest'
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v6
         with:
           env_vars: OS,PYTHON
           fail_ci_if_error: false
