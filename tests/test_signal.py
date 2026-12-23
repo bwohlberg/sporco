@@ -90,7 +90,7 @@ class TestSet01:
         assert np.abs(err) < 5e-14
 
 
-    def test_11(self):
+    def test_13(self):
         x = np.random.randn(9, 10)
         y = np.random.randn(10, 10)
         u = signal.grad(x, 0, zero_pad=True)
