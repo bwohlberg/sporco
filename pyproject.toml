@@ -77,3 +77,14 @@ include = ["sporco*"]
 
 [tool.setuptools.package-data]
 sporco = ["data/*.png", "data/*.jpg", "data/*.npz"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# E303 (too many blank lines) is ignored because the existing codebase
+# deliberately uses more than two blank lines between top-level
+# definitions; see the equivalent ignore in setup.cfg.
+ignore = ["E303"]
