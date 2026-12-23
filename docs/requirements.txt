@@ -1,4 +1,4 @@
-future
+numpy
 scipy
 filetype
 matplotlib

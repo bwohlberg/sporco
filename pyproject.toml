@@ -1,3 +1,79 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=69.0"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "sporco"
+description = "Sparse Optimisation Research Code: A Python package for sparse coding and dictionary learning"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{name = "Brendt Wohlberg", email = "brendt@ieee.org"}]
+keywords = [
+    "Sparse Representations",
+    "Sparse Coding",
+    "Dictionary Learning",
+    "Convolutional Sparse Representations",
+    "Convolutional Sparse Coding",
+    "Optimization",
+    "ADMM",
+    "PGM",
+]
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = [
+    "numpy>=1.26.4",
+    "scipy>=1.12.0",
+    "imageio",
+    "imageio-ffmpeg",
+    "filetype",
+    "matplotlib>=3.5",
+    "pyfftw>=0.10.4",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/bwohlberg/sporco"
+Documentation = "https://sporco.rtfd.io"
+Repository = "https://github.com/bwohlberg/sporco"
+Changelog = "https://github.com/bwohlberg/sporco/blob/master/CHANGES.rst"
+
+[project.optional-dependencies]
+tests = ["pytest", "pytest-cov"]
+docs = [
+    "sphinx>=5.0.0",
+    "numpydoc",
+    "sphinxcontrib-bibtex",
+    "sphinx_tabs>=3.4.4",
+    "sphinx_fontawesome",
+    "jonga",
+    "ipython>=6.3.1",
+    "jupyter",
+    "py2jn",
+    "pypandoc",
+]
+gpu = ["cupy", "gputil", "wurlitzer"]
+optional = ["numexpr", "mpldatacursor"]
+
+[tool.setuptools.dynamic]
+version = {attr = "sporco.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["sporco*"]
+
+[tool.setuptools.package-data]
+sporco = ["data/*.png", "data/*.jpg", "data/*.npz"]
