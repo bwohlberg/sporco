@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
 # with the package.
@@ -15,9 +14,6 @@ This example demonstrates the use of class :class:`.bpdn.BPDNJoint` to solve the
 where $D$ is the dictionary, $X$ is the sparse representation, and $S$ is the signal to be represented. In this example the BPDN problem is used to estimate the reference sparse representation that generated a signal from a noisy version of the signal.
 """
 
-
-from __future__ import print_function
-from builtins import input
 
 import numpy as np
 

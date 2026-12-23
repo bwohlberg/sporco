@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import pytest
 try:
     import cupy as cp
@@ -21,7 +18,7 @@ from sporco.cupy.fft import complex_dtype, fftn, ifftn
 from sporco.cupy.linalg import rrs
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         cp.random.seed(12345)

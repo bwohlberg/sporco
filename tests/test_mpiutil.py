@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import pytest
 try:
     from mpi4py import MPI
@@ -30,7 +27,7 @@ def fnv(prm):
 
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         self.comm = MPI.COMM_WORLD

@@ -1,13 +1,10 @@
-from __future__ import division
-from builtins import object
-
 import collections
 
 import numpy as np
 from sporco import array
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)

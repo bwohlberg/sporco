@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2015-2018 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2015-2026 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
@@ -7,9 +6,6 @@
 
 r"""Projection operator of the :math:`\ell_1` norm"""
 
-
-from __future__ import division
-from builtins import range
 
 import numpy as np
 import scipy.optimize as optim

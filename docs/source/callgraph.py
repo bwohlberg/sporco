@@ -1,9 +1,6 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 
 """Generate call graph images for sporco docs."""
-
-from __future__ import print_function
 
 import os
 import sys

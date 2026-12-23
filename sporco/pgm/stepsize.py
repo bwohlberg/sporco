@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2020 by Cristina Garcia-Cardona <cgarciac@lanl.gov>
+# Copyright (C) 2020-2026 by Cristina Garcia-Cardona <cgarciac@lanl.gov>
 #                       Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -8,8 +7,6 @@
 
 """Step size policies for PGM algorithms"""
 
-from __future__ import division, print_function
-
 import numpy as np
 
 
@@ -17,7 +14,7 @@ __author__ = """Cristina Garcia-Cardona <cgarciac@lanl.gov>"""
 
 
 
-class StepSizePolicyBase(object):
+class StepSizePolicyBase:
     """Base class for computing step size policy for
     accelerated proximal gradient method.
 

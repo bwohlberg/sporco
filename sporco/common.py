@@ -1,15 +1,10 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2015-2019 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2015-2026 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
 # with the package.
 
 """Common functions and classes iterative solver classes"""
-
-from __future__ import division, print_function
-from future.utils import with_metaclass
-from builtins import object
 
 import sys
 import re
@@ -117,7 +112,7 @@ class _IterSolver_Meta(type):
 
 
 
-class IterativeSolver(with_metaclass(_IterSolver_Meta, object)):
+class IterativeSolver(metaclass=_IterSolver_Meta):
     """Base class for iterative solver classes, providing some common
     infrastructure.
     """

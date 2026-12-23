@@ -1,12 +1,9 @@
-from __future__ import division
-from builtins import object
-
 import numpy as np
 
 from sporco import interp
 
 
-class TestSet01(object):
+class TestSet01:
 
     def test_01(self):
         x = np.arange(0, 11).astype(np.float32)

@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2016-2025 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2016-2026 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
@@ -7,9 +6,6 @@
 
 """Classes for ADMM algorithms for convolutional sparse coding with
 Total Variation regularisation terms"""
-
-from __future__ import division, print_function
-from builtins import range
 
 import copy
 import numpy as np
@@ -19,7 +15,6 @@ import sporco.cnvrep as cr
 from sporco.admm import cbpdn
 import sporco.linalg as sl
 import sporco.prox as sp
-from sporco.util import u
 from sporco.fft import (rfftn, irfftn, empty_aligned, rfftn_empty_aligned,
                         rfl2norm2)
 from sporco.signal import gradient_filters
@@ -154,9 +149,9 @@ class ConvBPDNScalarTV(admm.ADMM):
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegTV')
     itstat_fields_extra = ('XSlvRelRes',)
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), u('RegTV'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'RegTV')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ1'): 'RegL1', u('RegTV'): 'RegTV'}
+                     'Regℓ1': 'RegL1', 'RegTV': 'RegTV'}
 
 
     def __init__(self, D, S, lmbda, mu=0.0, opt=None, dimK=None, dimN=2):
@@ -863,9 +858,9 @@ class ConvBPDNRecTV(admm.ADMM):
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegTV')
     itstat_fields_extra = ('XSlvRelRes',)
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), u('RegTV'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'RegTV')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ1'): 'RegL1', u('RegTV'): 'RegTV'}
+                     'Regℓ1': 'RegL1', 'RegTV': 'RegTV'}
 
 
     def __init__(self, D, S, lmbda, mu=0.0, opt=None, dimK=None, dimN=2):

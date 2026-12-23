@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2020 by Frank Cwitkowitz <fcwitkow@ur.rochester.edu>
+# Copyright (C) 2020-2026 by Frank Cwitkowitz <fcwitkow@ur.rochester.edu>
 #                       Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -9,16 +8,12 @@
 """Class for ADMM algorithm for convolutional sparse coding with
 inhibition terms"""
 
-from __future__ import division, print_function
-from builtins import range
-
 import copy
 import numpy as np
 from scipy import signal
 
 from sporco.admm import cbpdn
 import sporco.prox as sp
-from sporco.util import u
 from sporco.fft import (rfftn, irfftn)
 
 
@@ -136,9 +131,9 @@ class ConvBPDNInhib(cbpdn.ConvBPDN):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegLat', 'RegSelf')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), 'RegLat', 'RegSelf')
-    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', u(
-        'Regℓ1'): 'RegL1', 'RegLat': 'RegLat', 'RegSelf': 'RegSelf'}
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'RegLat', 'RegSelf')
+    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
+        'Regℓ1': 'RegL1', 'RegLat': 'RegLat', 'RegSelf': 'RegSelf'}
 
 
 

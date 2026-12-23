@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2015-2025 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2015-2026 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
@@ -7,15 +6,12 @@
 
 """Base classes for ADMM algorithms"""
 
-from __future__ import division, print_function
-
 import copy
 import warnings
 import numpy as np
 
 from sporco import cdict
 from sporco import util
-from sporco.util import u
 from sporco.array import transpose_ntpl_list
 from sporco.fft import real_dtype
 from sporco import common
@@ -491,7 +487,7 @@ class ADMM(common.IterativeSolver):
     def hdrtxt(cls):
         """Construct tuple of status display column titles."""
 
-        return ('Itn',) + cls.hdrtxt_objfn + ('r', 's', u('ρ'))
+        return ('Itn',) + cls.hdrtxt_objfn + ('r', 's', 'ρ')
 
 
 
@@ -503,7 +499,7 @@ class ADMM(common.IterativeSolver):
 
         hdrmap = {'Itn': 'Iter'}
         hdrmap.update(cls.hdrval_objfun)
-        hdrmap.update({'r': 'PrimalRsdl', 's': 'DualRsdl', u('ρ'): 'Rho'})
+        hdrmap.update({'r': 'PrimalRsdl', 's': 'DualRsdl', 'ρ': 'Rho'})
         return hdrmap
 
 

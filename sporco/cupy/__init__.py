@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2018-2019 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2018-2026 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
@@ -7,8 +6,6 @@
 
 """Construct variants of solvers and support code that use cupy instead
 of numpy"""
-
-from __future__ import absolute_import
 
 import sys
 import re

@@ -1,14 +1,10 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2015-2021 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2015-2026 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
 # with the package.
 
 """Classes for ADMM algorithm for the Convolutional BPDN problem"""
-
-from __future__ import division, absolute_import, print_function
-from builtins import range
 
 import copy
 from types import MethodType
@@ -18,7 +14,6 @@ from sporco.admm import admm
 import sporco.cnvrep as cr
 import sporco.linalg as sl
 import sporco.prox as sp
-from sporco.util import u
 from sporco.fft import (empty_aligned, real_dtype, empty_aligned_func,
                         fftn_func, ifftn_func, fl2norm2_func)
 from sporco.signal import gradient_filters
@@ -510,8 +505,8 @@ class ConvBPDN(GenericConvBPDN):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'))
-    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', u('Regℓ1'): 'RegL1'}
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1')
+    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', 'Regℓ1': 'RegL1'}
 
 
 
@@ -735,9 +730,9 @@ class ConvBPDNJoint(ConvBPDN):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegL21')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), u('Regℓ2,1'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'Regℓ2,1')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ1'): 'RegL1', u('Regℓ2,1'): 'RegL21'}
+                     'Regℓ1': 'RegL1', 'Regℓ2,1': 'RegL21'}
 
 
 
@@ -876,9 +871,9 @@ class ConvElasticNet(ConvBPDN):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegL2')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), u('Regℓ2'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'Regℓ2')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ1'): 'RegL1', u('Regℓ2'): 'RegL2'}
+                     'Regℓ1': 'RegL1', 'Regℓ2': 'RegL2'}
 
 
 
@@ -1089,9 +1084,9 @@ class ConvBPDNGradReg(ConvBPDN):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegGrad')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), u('Regℓ2∇'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'Regℓ2∇')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ1'): 'RegL1', u('Regℓ2∇'): 'RegGrad'}
+                     'Regℓ1': 'RegL1', 'Regℓ2∇': 'RegGrad'}
 
 
 
@@ -2163,8 +2158,8 @@ class ConvBPDNMaskDcpl(ConvTwoBlockCnstrnt):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'))
-    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', u('Regℓ1'): 'RegL1'}
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1')
+    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', 'Regℓ1': 'RegL1'}
 
 
 
@@ -2284,7 +2279,7 @@ class ConvBPDNMaskDcpl(ConvTwoBlockCnstrnt):
 
 
 
-class AddMaskSim(object):
+class AddMaskSim:
     """Boundary masking for convolutional representations using the
     Additive Mask Simulation (AMS) technique described in
     :cite:`wohlberg-2016-boundary`. Implemented as a wrapper about a
@@ -2596,9 +2591,9 @@ class ConvL1L1Grd(ConvBPDNMaskDcpl):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegGrad')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), u('Regℓ2∇'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'Regℓ2∇')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ1'): 'RegL1', u('Regℓ2∇'): 'RegGrad'}
+                     'Regℓ1': 'RegL1', 'Regℓ2∇': 'RegGrad'}
 
 
 
@@ -2776,7 +2771,7 @@ class ConvL1L1Grd(ConvBPDNMaskDcpl):
 
 
 
-class MultiDictConvBPDN(object):
+class MultiDictConvBPDN:
     r"""Solve a convolutional sparse coding problem fitting a single set of
     coefficient maps to multiple dictionaries and signals, e.g.
 

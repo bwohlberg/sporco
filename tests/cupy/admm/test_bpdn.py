@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import pickle
 import pytest
 import numpy as np
@@ -24,7 +21,7 @@ def CallbackTest(obj):
 
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         cp.random.seed(12345)

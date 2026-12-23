@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import pytest
 import matplotlib
 matplotlib.use('Agg')
@@ -22,7 +19,7 @@ util.in_notebook = in_notebook
 # Dummy get_ipython function to allow testing of code segments that
 # are only intended to be run within ipython or a notebook
 def get_ipython():
-    class ipython_dummy(object):
+    class ipython_dummy:
         def run_line_magic(*args):
             pass
     return ipython_dummy()
@@ -30,7 +27,7 @@ plot.get_ipython = get_ipython
 
 
 @pytest.mark.filterwarnings('ignore:matplotlib is currently using')
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         self.x = np.linspace(-1, 1, 20)[np.newaxis, :]

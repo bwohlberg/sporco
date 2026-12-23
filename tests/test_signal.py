@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import object
-
 import numpy as np
 
 from sporco import signal
@@ -16,7 +13,7 @@ def fnv(prm):
     return ((x - 0.1)**2, (x - 0.5)**2)
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)

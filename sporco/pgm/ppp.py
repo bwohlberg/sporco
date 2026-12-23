@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2019-2020 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2019-2026 by Brendt Wohlberg <brendt@ieee.org>
 #                            Ulugbek Kamilov <kamilov@wustl.edu>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -7,8 +6,6 @@
 # with the package.
 
 """Classes for PGM variant of the Plug and Play Priors (PPP) algorithm."""
-
-from __future__ import division, absolute_import, print_function
 
 import numpy as np
 

@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2015-2020 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2015-2026 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
@@ -7,14 +6,11 @@
 
 """Classes for ADMM algorithms for Robust PCA optimisation"""
 
-from __future__ import division, absolute_import
-
 import copy
 import numpy as np
 
 from sporco.admm import admm
 import sporco.prox as sp
-from sporco.util import u
 
 
 __author__ = """Brendt Wohlberg <brendt@ieee.org>"""
@@ -106,9 +102,9 @@ class RobustPCA(admm.ADMM):
 
 
     itstat_fields_objfn = ('ObjFun', 'NrmNuc', 'NrmL1', 'Cnstr')
-    hdrtxt_objfn = ('Fnc', 'NrmNuc', u('Nrmℓ1'), 'Cnstr')
+    hdrtxt_objfn = ('Fnc', 'NrmNuc', 'Nrmℓ1', 'Cnstr')
     hdrval_objfun = {'Fnc': 'ObjFun', 'NrmNuc': 'NrmNuc',
-                     u('Nrmℓ1'): 'NrmL1', 'Cnstr': 'Cnstr'}
+                     'Nrmℓ1': 'NrmL1', 'Cnstr': 'Cnstr'}
 
 
 

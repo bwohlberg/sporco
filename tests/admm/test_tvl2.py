@@ -1,14 +1,10 @@
-from __future__ import division
-from builtins import object
-from past.utils import old_div
-
 import numpy as np
 
 from sporco.admm import tvl2
 import sporco.metric as sm
 
 
-class TestSet01(object):
+class TestSet01:
 
     def setup_method(self, method):
         np.random.seed(12345)
@@ -119,13 +115,13 @@ class TestSet01(object):
 
 
 
-class TestSet02(object):
+class TestSet02:
 
     def setup_method(self, method):
         np.random.seed(12345)
         N = 64
         self.U = np.ones((N, N))
-        self.U[:, 0:(old_div(N, 2))] = -1
+        self.U[:, 0:(N // 2)] = -1
         self.V = 1e-1 * np.random.randn(N, N)
         self.D = self.U + self.V
 
@@ -152,13 +148,13 @@ class TestSet02(object):
 
 
 
-class TestSet03(object):
+class TestSet03:
 
     def setup_method(self, method):
         np.random.seed(12345)
         N = 32
         self.U = np.ones((N, N, N))
-        self.U[:, 0:(old_div(N, 2)), :] = -1
+        self.U[:, 0:(N // 2), :] = -1
         self.V = 1e-1 * np.random.randn(N, N, N)
         self.D = self.U + self.V
 
@@ -185,13 +181,13 @@ class TestSet03(object):
 
 
 
-class TestSet04(object):
+class TestSet04:
 
     def setup_method(self, method):
         np.random.seed(12345)
         N = 32
         self.U = np.ones((N, N, N))
-        self.U[:, 0:(old_div(N, 2)), :] = -1
+        self.U[:, 0:(N // 2), :] = -1
         self.V = 1e-1 * np.random.randn(N, N, N)
         self.D = self.U + self.V
 

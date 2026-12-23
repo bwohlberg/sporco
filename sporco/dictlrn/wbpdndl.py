@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2020 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2020-2026 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
@@ -7,12 +6,9 @@
 
 """Dictionary learning based on weighted BPDN sparse coding"""
 
-from __future__ import print_function, absolute_import
-
 import copy
 import numpy as np
 
-from sporco.util import u
 from sporco.array import atleast_nd
 from sporco.pgm import bpdn
 from sporco.pgm import cmod
@@ -184,10 +180,10 @@ class WeightedBPDNDictLearn(dictlrn.DictLearn):
             isxmap=isxmap,
             isdmap={'Cnstr': 'Cnstr', 'DRsdl': 'Rsdl', 'DL': 'L'},
             evlmap=evlmap,
-            hdrtxt=['Itn', 'Fnc', 'DFid', u('ℓ1'), 'Cnstr', 'X_Rsdl',
+            hdrtxt=['Itn', 'Fnc', 'DFid', 'ℓ1', 'Cnstr', 'X_Rsdl',
                     'X_L', 'D_Rsdl', 'D_L'],
             hdrmap={'Itn': 'Iter', 'Fnc': 'ObjFun', 'DFid': 'DFid',
-                    u('ℓ1'): 'RegL1', 'Cnstr': 'Cnstr', 'X_Rsdl': 'XRsdl',
+                    'ℓ1': 'RegL1', 'Cnstr': 'Cnstr', 'X_Rsdl': 'XRsdl',
                     'X_L': 'XL', 'D_Rsdl': 'DRsdl', 'D_L': 'DL'}
             )
 

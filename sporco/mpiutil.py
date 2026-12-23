@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2017-2021 by Cristina Garcia-Cardona <cgarciac@lanl.gov>
+# Copyright (C) 2017-2026 by Cristina Garcia-Cardona <cgarciac@lanl.gov>
 #                            Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -7,9 +6,6 @@
 # with the package.
 
 """Utility functions that make use of MPI for parallel computing."""
-
-from __future__ import absolute_import, division, print_function
-from builtins import range
 
 from mpi4py import MPI
 import itertools

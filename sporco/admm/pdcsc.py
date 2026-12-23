@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2018-2019 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2018-2026 by Brendt Wohlberg <brendt@ieee.org>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
 # and user license can be found in the 'LICENSE.txt' file distributed
@@ -8,14 +7,11 @@
 """Classes for ADMM algorithms for sparse coding with a product of
 convolutional and standard dictionaries"""
 
-from __future__ import division, absolute_import, print_function
-
 import copy
 import numpy as np
 
 from sporco.admm import cbpdn
 import sporco.cnvrep as cr
-from sporco.util import u
 from sporco.fft import rfftn, irfftn, empty_aligned, rfl2norm2
 from sporco.linalg import (dot, inner, solvedbi_sm_c, solvedbi_sm,
                            solvedbd_sm_c, solvedbd_sm, rrs)
@@ -227,9 +223,9 @@ class ConvProdDictBPDNJoint(ConvProdDictBPDN):
     """
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1', 'RegL21')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'), u('Regℓ2,1'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1', 'Regℓ2,1')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ1'): 'RegL1', u('Regℓ2,1'): 'RegL21'}
+                     'Regℓ1': 'RegL1', 'Regℓ2,1': 'RegL21'}
 
 
     def __init__(self, D, B, S, lmbda, mu=0.0, opt=None, dimK=None,
@@ -639,9 +635,9 @@ class ConvProdDictL1L1GrdJoint(ConvProdDictL1L1Grd):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL21', 'RegGrad')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ21'), u('Regℓ2∇'))
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ21', 'Regℓ2∇')
     hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid',
-                     u('Regℓ21'): 'RegL21', u('Regℓ2∇'): 'RegGrad'}
+                     'Regℓ21': 'RegL21', 'Regℓ2∇': 'RegGrad'}
 
 
     def __init__(self, D, B, S, lmbda, mu=0.0, opt=None, dimK=None,

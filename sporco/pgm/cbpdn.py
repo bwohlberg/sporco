@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2016-2020 by Brendt Wohlberg <brendt@ieee.org>
+# Copyright (C) 2016-2026 by Brendt Wohlberg <brendt@ieee.org>
 #                            Cristina Garcia-Cardona <cgarciac@lanl.gov>
 # All rights reserved. BSD 3-clause License.
 # This file is part of the SPORCO package. Details of the copyright
@@ -8,12 +7,9 @@
 
 """Classes for PGM algorithm for the Convolutional BPDN problem"""
 
-from __future__ import division, absolute_import, print_function
-
 import copy
 import numpy as np
 
-from sporco.util import u
 from sporco.cnvrep import CSC_ConvRepIndexing, mskWshape
 from sporco.linalg import inner
 from sporco.fft import (rfftn, irfftn, empty_aligned, rfftn_empty_aligned,
@@ -139,8 +135,8 @@ class ConvBPDN(pgm.PGMDFT):
 
 
     itstat_fields_objfn = ('ObjFun', 'DFid', 'RegL1')
-    hdrtxt_objfn = ('Fnc', 'DFid', u('Regℓ1'))
-    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', u('Regℓ1'): 'RegL1'}
+    hdrtxt_objfn = ('Fnc', 'DFid', 'Regℓ1')
+    hdrval_objfun = {'Fnc': 'ObjFun', 'DFid': 'DFid', 'Regℓ1': 'RegL1'}
 
 
 
