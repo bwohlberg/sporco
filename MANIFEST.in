@@ -5,7 +5,6 @@ include pytest.ini
 include README.md
 include LICENSE
 include CHANGES.rst
-include requirements.txt
 
 recursive-include tests *.py
 recursive-include examples *.rst *.py
