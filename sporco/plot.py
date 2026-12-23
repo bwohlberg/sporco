@@ -734,7 +734,7 @@ def set_ipython_plot_backend(backend='qt'):
     from sporco.util import in_ipython
     if in_ipython():
         # See https://stackoverflow.com/questions/35595766
-        get_ipython().run_line_magic('matplotlib', backend)
+        get_ipython().run_line_magic('matplotlib', backend)  # noqa: F821
 
 
 
@@ -757,7 +757,7 @@ def set_notebook_plot_backend(backend='inline'):
     from sporco.util import in_notebook
     if in_notebook():
         # See https://stackoverflow.com/questions/35595766
-        get_ipython().run_line_magic('matplotlib', backend)
+        get_ipython().run_line_magic('matplotlib', backend)  # noqa: F821
 
 
 

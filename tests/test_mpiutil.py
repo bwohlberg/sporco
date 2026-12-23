@@ -1,7 +1,7 @@
 import pytest
 try:
     from mpi4py import MPI
-except:
+except ImportError:
     pytest.skip("mpi4py not installed", allow_module_level=True)
 import numpy as np
 

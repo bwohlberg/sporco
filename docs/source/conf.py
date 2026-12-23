@@ -423,9 +423,9 @@ def skip_member(app, what, name, obj, skip, options):
 def process_docstring(app, what, name, obj, options, lines):
     if "IterationStats." in name:
         print("------> %s" % name)
-        for n in xrange(len(lines)):
+        for n in range(len(lines)):
             print(lines[n])
-        #for n in xrange(len(lines)):
+        #for n in range(len(lines)):
         #    lines[n] = ''
 
 
