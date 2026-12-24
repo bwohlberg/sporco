@@ -56,7 +56,10 @@ Load a reference hyperspectral image and corrupt it with 33% salt and pepper noi
 
 pth = os.path.join(tempfile.gettempdir(), 'Indian_pines.mat')
 if not os.path.isfile(pth):
-    url = 'http://www.ehu.eus/ccwintco/uploads/2/22/Indian_pines.mat'
+    # Original source (www.ehu.eus) no longer serves this file; fetch the
+    # same file from the Internet Archive instead
+    url = ('https://web.archive.org/web/20240118235120id_/'
+           'https://www.ehu.eus/ccwintco/uploads/2/22/Indian_pines.mat')
     vid = util.netgetdata(url)
     f = open(pth, 'wb')
     f.write(vid.read())
