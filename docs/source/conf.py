@@ -14,10 +14,9 @@
 import sys
 import os
 from ast import parse
-import re, shutil, tempfile
+import re
 import glob
 import fileinput
-import inspect
 
 if sys.version[0] == '3':
     from unittest.mock import MagicMock
@@ -28,8 +27,8 @@ else:
 
 confpath = os.path.dirname(__file__)
 sys.path.append(confpath)
-import callgraph
-import docntbk
+import callgraph  # noqa: E402 (requires sys.path.append above)
+import docntbk  # noqa: E402 (requires sys.path.append above)
 
 
 on_rtd = os.environ.get('READTHEDOCS') == 'True'

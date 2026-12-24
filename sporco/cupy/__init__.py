@@ -26,7 +26,7 @@ try:
     # Flag indicating successful import
     have_cupy = True
     # Import appropriate versions of utility functions
-    from ._cp_util import *
+    from ._cp_util import array_module, np2cp, cp2np, cupy_wrapper
     try:
         # Try to import GPUtil
         import GPUtil
@@ -41,18 +41,25 @@ try:
     except ValueError:
         have_gputil = False
     if have_gputil:
-        from ._gputil import *
+        from ._gputil import (gpu_info, gpu_load, device_by_load,
+                              select_device_by_load, available_gpu)
     else:
-        from ._nogputil import *
+        from ._nogputil import (gpu_info, gpu_load, device_by_load,
+                                select_device_by_load, available_gpu)
 except Exception:
     # If cupy import or device access fails, import numpy to the same alias
     import numpy as cp
     # Flag indicating unsuccessful import
     have_cupy = False
-    # Import appropriate versions of utility functions
-    from ._np_util import *
-    # Import appropriate versions of utility functions
-    from ._nogputil import *
+    # Import appropriate versions of utility functions. These are re-exported
+    # for use via 'from sporco.cupy import ...' and are flagged unused by
+    # ruff because they are shadowed by the identically-named try-branch
+    # imports above.
+    from ._np_util import array_module, np2cp, cp2np, cupy_wrapper  # noqa: F401
+    # available_gpu is intentionally taken from _nogputil, overriding the
+    # _np_util version, matching the star-import order this replaces
+    from ._nogputil import (gpu_info, gpu_load, device_by_load,  # noqa: F401
+                            select_device_by_load, available_gpu)  # noqa: F401
 
 import numpy as np
 

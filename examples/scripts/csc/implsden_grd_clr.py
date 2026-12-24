@@ -17,7 +17,7 @@ This example uses the GPU accelerated version of :mod:`.admm.cbpdn` within the :
 """
 
 
-import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40
+import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40  # noqa: F401
 import numpy as np
 
 from sporco import util

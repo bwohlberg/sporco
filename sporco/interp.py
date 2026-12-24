@@ -132,8 +132,8 @@ def lstabsdev(A, b):
     M, N = A.shape
     c = np.zeros((M + N,))
     c[0:M] = 1.0
-    I = np.identity(M)
-    A_ub = np.hstack((np.vstack((-I, -I)), np.vstack((-A, A))))
+    Im = np.identity(M)
+    A_ub = np.hstack((np.vstack((-Im, -Im)), np.vstack((-A, A))))
     b_ub = np.hstack((-b, b))
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", category=sco.OptimizeWarning)

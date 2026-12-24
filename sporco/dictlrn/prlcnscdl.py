@@ -19,12 +19,12 @@ import sporco.prox as sp
 import sporco.fft
 # Required due to pyFFTW bug #135 - see "Notes" section of SPORCO docs
 sporco.fft.pyfftw_threads = 1
-from sporco.dictlrn import cbpdndl
-from sporco.dictlrn import cbpdndlmd
-from sporco.fft import fftn_func, ifftn_func, fl2norm2_func
-from sporco.array import transpose_ntpl_list
-import sporco.cnvrep as cr
-from sporco import common
+from sporco.dictlrn import cbpdndl  # noqa: E402
+from sporco.dictlrn import cbpdndlmd  # noqa: E402
+from sporco.fft import fftn_func, ifftn_func, fl2norm2_func  # noqa: E402
+from sporco.array import transpose_ntpl_list  # noqa: E402
+import sporco.cnvrep as cr  # noqa: E402
+from sporco import common  # noqa: E402
 
 
 

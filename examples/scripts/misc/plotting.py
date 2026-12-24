@@ -141,8 +141,6 @@ fig.show()
 An alternative solution is to add an invisible colorbar to the first image so that they have the same size. This can be achieved by setting `cbar=None` instead of `cbar=True`.
 """
 
-from mpl_toolkits.axes_grid1 import make_axes_locatable
-
 fig, ax = plot.subplots(nrows=1, ncols=2, sharex=True, sharey=True,
                         figsize=(18, 8))
 fig.suptitle('Figure Title', fontsize=14)

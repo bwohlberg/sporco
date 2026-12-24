@@ -15,7 +15,7 @@ where $\mathbf{d}_m$ is the $m^{\text{th}}$ dictionary filter, $\mathbf{x}_m$ is
 """
 
 
-import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40
+import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40  # noqa: F401
 import numpy as np
 
 from sporco import util

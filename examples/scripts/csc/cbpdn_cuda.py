@@ -11,7 +11,7 @@ This example demonstrates the use of the interface to the CUDA CSC solver extens
 """
 
 
-import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40
+import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40  # noqa: F401
 import numpy as np
 
 from sporco import util

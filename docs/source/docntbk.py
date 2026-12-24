@@ -104,14 +104,14 @@ def parse_rst_index(rstpth):
     pthlst = []
     with open(rstpth) as fd:
         lines = fd.readlines()
-    for i, l in enumerate(lines):
+    for i, line in enumerate(lines):
         if i > 0:
-            if re.match(r'^  \w+', l) is not None and \
+            if re.match(r'^  \w+', line) is not None and \
                re.match(r'^\w+', lines[i - 1]) is not None:
                 # List of subdirectories in order of appearance in index.rst
                 pthlst.append(lines[i - 1][:-1])
                 # Dict mapping subdirectory name to description
-                pthidx[lines[i - 1][:-1]] = l[2:-1]
+                pthidx[lines[i - 1][:-1]] = line[2:-1]
     return pthlst, pthidx
 
 
@@ -326,8 +326,8 @@ def parse_notebook_index(ntbkpth):
     pthidx = {}
     pthlst = []
     lines = rsttxt.split('\n')
-    for l in lines:
-        m = re.match(r'^-\s+`([^<]+)\s+<([^>]+).ipynb>`__', l)
+    for line in lines:
+        m = re.match(r'^-\s+`([^<]+)\s+<([^>]+).ipynb>`__', line)
         if m:
             # List of subdirectories in order of appearance in index.rst
             pthlst.append(m.group(2))

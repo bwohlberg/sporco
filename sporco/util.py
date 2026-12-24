@@ -9,6 +9,7 @@
 from timeit import default_timer as timer
 import os
 import platform
+import warnings
 from filetype import is_image
 import io
 import multiprocessing as mp
@@ -309,9 +310,9 @@ def tiledict(D, sz=None):
     else:
         im = np.ones((Vr*mxsz[0] + Vr - 1, Vc*mxsz[1] + Vc - 1))
     k = 0
-    for l in range(0, Vr):
+    for j in range(0, Vr):
         for m in range(0, Vc):
-            r = mxsz[0]*l + l
+            r = mxsz[0]*j + j
             c = mxsz[1]*m + m
             if D.ndim == 4:
                 im[r:(r+sz[0, k]), c:(c+sz[1, k]), :] = D[0:sz[0, k],
@@ -873,12 +874,6 @@ class ContextTimer:
         """
 
         return self.timer.elapsed(self.label, total=total)
-
-
-
-
-
-import warnings
 
 
 def _depwarn(fn):

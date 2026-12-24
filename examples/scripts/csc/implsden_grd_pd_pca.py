@@ -19,7 +19,7 @@ This example uses the GPU accelerated version of :mod:`.admm.pdcsc` within the :
 
 import os.path
 import tempfile
-import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40
+import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40  # noqa: F401
 import numpy as np
 import scipy.io as sio
 
