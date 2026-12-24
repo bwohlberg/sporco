@@ -357,6 +357,8 @@ def _cho_solve(c_and_lower, b, check_finite=True):
 def _linalg_cho_factor(A, rho, lower=False, check_finite=True):
     """Patched version of :func:`sporco.linalg.cho_factor`."""
 
+    # cupy's linalg functions do not support cp.float16 arrays
+    A = _promote16(A)
     N, M = A.shape
     if N >= M:
         c, lwr = _cho_factor(
@@ -372,25 +374,31 @@ def _linalg_cho_factor(A, rho, lower=False, check_finite=True):
 def _cho_solve_ATAI(A, rho, b, c, lwr, check_finite=True):
     """Patched version of :func:`sporco.linalg.cho_solve_ATAI`."""
 
+    # cupy's linalg functions do not support cp.float16 arrays
+    dtype = b.dtype
+    b = _promote16(b)
     N, M = A.shape
     if N >= M:
         x = _cho_solve((c, lwr), b, check_finite=check_finite)
     else:
         x = (b - A.T.dot(_cho_solve((c, lwr), A.dot(b),
                                     check_finite=check_finite))) / rho
-    return x
+    return x.astype(dtype)
 
 
 def _cho_solve_AATI(A, rho, b, c, lwr, check_finite=True):
     """Patched version of :func:`sporco.linalg.cho_solve_AATI`."""
 
+    # cupy's linalg functions do not support cp.float16 arrays
+    dtype = b.dtype
+    b = _promote16(b)
     N, M = A.shape
     if N >= M:
         x = (b - _cho_solve((c, lwr), b.dot(A).T,
                             check_finite=check_finite).T.dot(A.T)) / rho
     else:
         x = _cho_solve((c, lwr), b.T, check_finite=check_finite).T
-    return x
+    return x.astype(dtype)
 
 
 
