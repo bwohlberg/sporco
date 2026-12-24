@@ -11,7 +11,7 @@ This example compares the use of :class:`.parcbpdn.ParConvBPDN` with :class:`.cb
 """
 
 
-import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40
+import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40  # noqa: F401
 import numpy as np
 
 from sporco.admm import tvl2

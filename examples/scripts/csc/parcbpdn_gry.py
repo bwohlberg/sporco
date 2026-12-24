@@ -14,7 +14,7 @@ This example compares the use of :class:`.parcbpdn.ParConvBPDN` with :class:`.ad
 where $\mathbf{d}_{m}$ is the $m^{\text{th}}$ dictionary filter, $\mathbf{x}_{m}$ is the coefficient map corresponding to the $m^{\text{th}}$ dictionary filter, and $\mathbf{s}$ is the input image.
 """
 
-import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40
+import pyfftw   # See https://github.com/pyFFTW/pyFFTW/issues/40  # noqa: F401
 import numpy as np
 
 from sporco import util

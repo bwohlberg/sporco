@@ -60,10 +60,10 @@ class TestSet01:
         assert self.a['D', 'DA', 'DAA', 'DAAA'] == 'daaa'
 
     def test_08(self):
-        assert type(self.b) == Options
+        assert type(self.b) is Options
 
     def test_09(self):
-        assert type(self.b['C']) == cdict.ConstrainedDict
+        assert type(self.b['C']) is cdict.ConstrainedDict
 
     def test_10(self):
         assert self.b['C', 'CA', 'CAB'] == 'cab'

@@ -9,7 +9,6 @@
 import numpy as np
 
 from sporco.fft import is_complex_dtype, fftn, ifftn, rfftn, irfftn, fftconv
-from sporco import array
 
 
 __author__ = """Brendt Wohlberg <brendt@ieee.org>"""

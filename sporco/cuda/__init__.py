@@ -4,8 +4,8 @@
 try:
     # Import functions in sporco_cuda.util and sporco_cuda.cbpdn into
     # namespace of sporco.cuda module
-    from sporco_cuda.util import *
-    from sporco_cuda.cbpdn import *
+    from sporco_cuda.util import *  # noqa: F403
+    from sporco_cuda.cbpdn import *  # noqa: F403
     # Flag indicating successful import
     have_cuda = True
 except ImportError:

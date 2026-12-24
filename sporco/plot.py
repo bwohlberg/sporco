@@ -11,9 +11,12 @@ import numpy as np
 import matplotlib
 import matplotlib.pyplot as plt
 import matplotlib.cm as cm
-from matplotlib.pyplot import figure, subplot, subplots, gcf, gca, savefig
+# figure, subplot, subplots, gcf, gca, savefig re-exported as part of the
+# public sporco.plot API (e.g. used externally as 'plot.figure()')
+from matplotlib.pyplot import (figure, subplot, subplots, gcf, gca,  # noqa: F401
+                               savefig)
 from mpl_toolkits.axes_grid1 import make_axes_locatable
-from mpl_toolkits.mplot3d import Axes3D
+from mpl_toolkits.mplot3d import Axes3D  # noqa: F401 (registers 3d projection)
 try:
     import mpldatacursor as mpldc
 except ImportError:

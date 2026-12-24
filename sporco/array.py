@@ -83,8 +83,8 @@ def transpose_ntpl_list(lst):
     else:
         cls = collections.namedtuple(lst[0].__class__.__name__,
                                      lst[0]._fields)
-        return cls(*[[lst[k][l] for k in range(len(lst))]
-                     for l in range(len(lst[0]))])
+        return cls(*[[lst[k][j] for k in range(len(lst))]
+                     for j in range(len(lst[0]))])
 
 
 

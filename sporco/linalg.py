@@ -8,7 +8,6 @@
 
 import warnings
 import numpy as np
-import scipy
 from scipy import linalg
 from scipy.sparse.linalg import LinearOperator, cg
 try:
@@ -218,9 +217,9 @@ def block_circulant(A):
     r, c = A[0].shape
     B = np.zeros((len(A) * r, len(A) * c), dtype=A[0].dtype)
     for k in range(len(A)):
-        for l in range(len(A)):
-            kl = np.mod(k + l, len(A))
-            B[r*kl:r*(kl + 1), c*k:c*(k + 1)] = A[l]
+        for j in range(len(A)):
+            kl = np.mod(k + j, len(A))
+            B[r*kl:r*(kl + 1), c*k:c*(k + 1)] = A[j]
     return B
 
 
@@ -432,8 +431,8 @@ def solvemdbi_ism(ah, rho, b, axisM, axisK):
 
         if k < K - 1:
             alpha[:] = np.take(a, [k + 1], axisK) / rho
-            for l in range(0, k + 1):
-                slcl = slcnc + (slice(l, l + 1),)
+            for j in range(0, k + 1):
+                slcl = slcnc + (slice(j, j + 1),)
                 d = gamma[slcl] * inner(ah[slcl], alpha, axis=axisM)
                 alpha -= d / delta[slcl]
 
