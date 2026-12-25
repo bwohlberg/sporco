@@ -10,16 +10,34 @@
 #
 # Usage: install_conda.sh install_path
 
-URLROOT=https://repo.continuum.io/miniconda/
-INSTLINUX=Miniconda3-latest-Linux-x86_64.sh
-INSTMACOSX=Miniconda3-latest-MacOSX-x86_64.sh
+PYVER=3.14
+PYENV=py${PYVER//./}
+PYENVCU=${PYENV}cu
 
-os=`uname -a | cut -d ' ' -f 1`
+URLROOT=https://repo.anaconda.com/miniconda/
+INSTLINUX64=Miniconda3-latest-Linux-x86_64.sh
+INSTLINUXARM=Miniconda3-latest-Linux-aarch64.sh
+INSTMACOSX64=Miniconda3-latest-MacOSX-x86_64.sh
+INSTMACOSXARM=Miniconda3-latest-MacOSX-arm64.sh
+
+os=`uname -s`
+arch=`uname -m`
 case "$os" in
-    Linux)    SOURCEURL=$URLROOT$INSTLINUX;;
-    Darwin)   SOURCEURL=$URLROOT$INSTMACOSX;;
-    *)        echo "Error: unsupported operating system $os"; exit 1;;
+    Linux)
+	case "$arch" in
+	    x86_64)          INST=$INSTLINUX64;;
+	    aarch64|arm64)   INST=$INSTLINUXARM;;
+	    *)               echo "Error: unsupported architecture $arch"; exit 1;;
+	esac;;
+    Darwin)
+	case "$arch" in
+	    x86_64)   INST=$INSTMACOSX64;;
+	    arm64)    INST=$INSTMACOSXARM;;
+	    *)        echo "Error: unsupported architecture $arch"; exit 1;;
+	esac;;
+    *)  echo "Error: unsupported operating system $os"; exit 1;;
 esac
+SOURCEURL=$URLROOT$INST
 
 if [ ! "`which wget 2>/dev/null`" ]; then
     echo "Error: wget utility required but not found" >&2
@@ -53,19 +71,18 @@ bash /tmp/miniconda.sh -b -p $CONDAHOME
 
 export PATH="$CONDAHOME/bin:$PATH"
 hash -r
+source "$CONDAHOME/etc/profile.d/conda.sh"
 conda config --set always_yes yes
-conda install -n root _license
 conda update -q conda
 conda info -a
 conda config --add channels conda-forge
-conda config --append channels bjornfjohansson # For mpldatacursor
 
-conda create -n py38 python=3.8
+conda create -n $PYENV python=$PYVER
 
-source activate py38
-conda install future numpy scipy imageio pyfftw numexpr matplotlib \
-      mpldatacursor psutil pytest pytest-runner ipython jupyter sphinx \
-      pygraphviz numpydoc cython mpi4py pyhamcrest sphinxcontrib-bibtex \
+conda activate $PYENV
+conda install numpy scipy imageio pyfftw numexpr matplotlib \
+      mpldatacursor psutil pytest pytest-cov ipython jupyter sphinx \
+      pygraphviz numpydoc mpi4py sphinxcontrib-bibtex \
       jonga pypandoc libopenblas
 
 # ffmpeg is required by imageio for reading mp4 video files
@@ -82,18 +99,16 @@ pip install sphinx_tabs sphinx_fontawesome py2jn bm3d
 # cuda toolkit is installed)
 cupy_installed='False'
 if [ "`which nvcc`" != '' ]; then
-    cudaversion=`nvcc --version | grep -o 'release [0-9][0-9]*\.[[0-9][0-9]*' \
-                                | sed -e 's/release //' -e 's/\.//'`
-    source deactivate
-    conda create --name py38cu --clone py38
-    source activate py38cu
+    cudamajor=`nvcc --version | grep -o 'release [0-9][0-9]*\.[0-9][0-9]*' \
+                              | sed -e 's/release //' -e 's/\..*//'`
+    conda deactivate
+    conda create --name $PYENVCU --clone $PYENV
+    conda activate $PYENVCU
     conda install wurlitzer
     pip install gputil
-    # Conda cupy package is currently only version 4.x
-    # conda install cupy
     if [ "$os" = 'Linux' ]; then
-	# Install pre-compiled wheel
-        pip install cupy-cuda$cudaversion
+	# Install pre-compiled wheel, e.g. cupy-cuda12x for CUDA 12.x
+        pip install cupy-cuda${cudamajor}x
     else
 	# Build from source
 	pip install cupy
@@ -110,11 +125,12 @@ fi
 echo "Add the following to your .bashrc or .bash_aliases file"
 echo "  export CONDAHOME=$CONDAHOME"
 echo "  export PATH=\$PATH:\$CONDAHOME/bin"
+echo "  source \$CONDAHOME/etc/profile.d/conda.sh"
 echo "Activate the conda environment with the command"
-echo "  source activate py38"
+echo "  conda activate $PYENV"
 if [ "$cupy_installed" = 'True' ]; then
     echo "or"
-    echo "  source activate py38cu"
+    echo "  conda activate $PYENVCU"
 fi
 echo "The environment can be deactivated with the command"
 echo "  conda deactivate"
