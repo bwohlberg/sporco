@@ -1,0 +1,46 @@
+version: 2.1
+
+# macOS testing lives here instead of in .github/workflows/pytest.yml
+# because GitHub-hosted macOS (arm64) runners have been hitting
+# persistent capacity shortfalls ("job was not acquired by Runner of
+# type hosted"). Linux and Windows testing remain on GitHub Actions.
+
+jobs:
+  build:
+    parameters:
+      python-version:
+        type: string
+    macos:
+      xcode: "16.4.0"
+    resource_class: m4pro.medium
+    steps:
+      - checkout
+      - run:
+          name: Install Miniconda
+          command: |
+            curl -fsSL -o miniconda.sh \
+              https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
+            bash miniconda.sh -b -p "$HOME/miniconda"
+      - run:
+          name: Create conda environment and install dependencies
+          command: |
+            export PATH="$HOME/miniconda/bin:$PATH"
+            conda create -y -n test-env python=<< parameters.python-version >>
+            source "$HOME/miniconda/bin/activate" test-env
+            conda install -y -c conda-forge pyfftw
+            python -m pip install --upgrade pip
+            pip install -e ".[tests]"
+      - run:
+          name: Unit tests
+          command: |
+            export PATH="$HOME/miniconda/bin:$PATH"
+            source "$HOME/miniconda/bin/activate" test-env
+            pytest
+
+workflows:
+  test:
+    jobs:
+      - build:
+          matrix:
+            parameters:
+              python-version: ["3.12", "3.13"]
