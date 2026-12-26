@@ -6,7 +6,12 @@ SPORCO Release Notes
 Version 0.2.3   (yyyy-mm-dd)
 ----------------------------
 
-• No changes yet  
+• Removed Python 2 compatibility code; now requires Python >= 3.10
+• Modernized packaging to use PEP 621 metadata (pyproject.toml)
+• Fixed float16 handling in LAPACK-based linalg functions and in the
+  corresponding GPU (cupy) implementations
+• Fixed undefined name bug in admm.cbpdn.MultiDictConvBPDN.reconstruct
+• Fixed dead external data source used by two example scripts
 
 
 Version 0.2.2   (2025-10-08)
