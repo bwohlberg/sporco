@@ -7,13 +7,14 @@ import os.path
 import sys
 from glob import glob
 
-sys.path.insert(0, '../docs/source')
+sys.path.insert(0, os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), '../docs/source'))
 import docntbk
 
 
 envpth = '../build/sphinx/doctrees/environment.pickle'
 invpth = '../build/sphinx/html/objects.inv'
-baseurl = 'http://sporco.rtfd.org/en/latest/'
+baseurl = 'https://sporco.readthedocs.io/en/latest/'
 ppth = 'scripts'
 npth = 'notebooks'
 nbexec = True
@@ -88,7 +89,7 @@ if nbexec:
         if not docntbk.notebook_executed(fn):
             print('Executing %s    ' % fn, end='', flush=True)
             try:
-                t = docntbk.execute_notebook(fn, fd)
+                t = docntbk.execute_notebook(fn, os.path.dirname(fn))
             except Exception as ex:
                 print('  execution error [%s]' % ex.__class__.__name__)
             else:
