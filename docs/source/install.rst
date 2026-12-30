@@ -223,7 +223,6 @@ additional features when installed:
 
 
 .. |numexpr| replace:: `numexpr <https://github.com/pydata/numexpr>`__
-.. |mpldatacursor| replace:: `mpldatacursor <https://github.com/joferkington/mpldatacursor>`__
 .. |cupy| replace:: `cupy <https://github.com/cupy/cupy>`__
 .. |wrltzr| replace:: `wurlitzer <https://github.com/minrk/wurlitzer>`__
 .. |gputil| replace:: `GPUtil <https://github.com/anderskm/gputil>`__
@@ -236,8 +235,6 @@ additional features when installed:
 Optional Package   Features Supported
 =================  ======================================================
 |numexpr|          Acceleration of some functions in :mod:`sporco.linalg`
-|mpldatacursor|    Data cursor enabled for :func:`.plot.plot`,
-		   :func:`.plot.contour`, and :func:`.plot.imview`
 |cupy|             GPU acceleration of modules in :mod:`sporco.cupy`
 |wrltzr|           Utility that supports capture of :mod:`sporco.cuda`
 		   function output within Jupyter notebooks

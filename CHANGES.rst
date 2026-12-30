@@ -12,6 +12,9 @@ Version 0.2.3   (yyyy-mm-dd)
   corresponding GPU (cupy) implementations
 • Fixed undefined name bug in admm.cbpdn.MultiDictConvBPDN.reconstruct
 • Fixed dead external data source used by two example scripts
+• Removed support for optional mpldatacursor package, which is no
+  longer maintained and is incompatible with current matplotlib
+  versions
 
 
 Version 0.2.2   (2025-10-08)
