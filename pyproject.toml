@@ -67,7 +67,7 @@ docs = [
     "pypandoc",
 ]
 gpu = ["cupy", "gputil", "wurlitzer"]
-optional = ["numexpr", "mpldatacursor"]
+optional = ["numexpr"]
 
 [tool.setuptools.dynamic]
 version = {attr = "sporco.__version__"}

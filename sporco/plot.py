@@ -17,12 +17,6 @@ from matplotlib.pyplot import (figure, subplot, subplots, gcf, gca,  # noqa: F40
                                savefig)
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401 (registers 3d projection)
-try:
-    import mpldatacursor as mpldc
-except ImportError:
-    have_mpldc = False
-else:
-    have_mpldc = True
 
 
 __author__ = """Brendt Wohlberg <brendt@ieee.org>"""
@@ -279,9 +273,6 @@ def plot(y, x=None, ptyp='plot', xlbl=None, ylbl=None, title=None,
     attach_keypress(fig)
     attach_zoom(ax)
 
-    if have_mpldc:
-        mpldc.datacursor(pltln)
-
     if figp is None:
         fig.show()
 
@@ -522,9 +513,6 @@ def contour(z, x=None, y=None, v=5, xlog=False, ylog=False, xlbl=None,
     attach_keypress(fig)
     attach_zoom(ax)
 
-    if have_mpldc:
-        mpldc.datacursor()
-
     if figp is None:
         fig.show()
 
@@ -688,9 +676,6 @@ def imview(img, title=None, copy=True, fltscl=False, intrp='nearest',
 
     attach_keypress(fig)
     attach_zoom(ax)
-
-    if have_mpldc:
-        mpldc.datacursor(display='single')
 
     if figp is None:
         fig.show()
